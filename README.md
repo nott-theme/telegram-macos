@@ -15,7 +15,7 @@ Telegram for macOS cannot open a theme file directly, so you make a theme from t
 
 The theme is saved to your Telegram account. Nobody else sees it unless you share its link.
 
-For Nótt there is also a link that applies the theme in one click: [t.me/addtheme/hSEwk6kyGzLHTplm](https://t.me/addtheme/hSEwk6kyGzLHTplm).
+Or apply a theme in one click: [NOTT Nótt](https://t.me/addtheme/hSEwk6kyGzLHTplm), [NOTT Dagr](https://t.me/addtheme/bR3BhzmqVBAw0PYY).
 
 ### Chat background
 
