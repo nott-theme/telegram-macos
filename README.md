@@ -15,6 +15,12 @@ Telegram for macOS cannot open a theme file directly, so you make a theme from t
 
 The theme is saved to your Telegram account. Nobody else sees it unless you share its link.
 
+For Nótt there is also a link that applies the theme in one click: [t.me/addtheme/hSEwk6kyGzLHTplm](https://t.me/addtheme/hSEwk6kyGzLHTplm).
+
+### Chat background
+
+The theme sets colours only, not a picture. For the picture behind the chats, download **Shift** from [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers) or [nottlab.org/theme](https://nottlab.org/theme#wallpapers): `nott/shift-desktop.png` for Nótt, `dagr/shift-desktop.png` for Dagr. Then set it in **Settings → Appearance → Chat Wallpaper → Select From File**.
+
 ## Manual install
 
 1. Download the `.palette` file for the variant you want.
