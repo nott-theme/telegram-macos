@@ -208,8 +208,8 @@ Two pairs on Nótt miss, and the build marks them as exceptions instead of faili
 
 The theme files are `NOTT Nótt.palette` and `NOTT Dagr.palette`. They were built and checked for Telegram for macOS 13.3.
 
-- **Keys.** `scripts/keys.txt` lists every key the app reads. It comes from `importPalette` in [telegram-macos](https://github.com/TelegramMessenger/telegram-macos), release 13.3.0. The build fails if a key is missing or if the theme sets a key the app does not read.
-- **Values.** Colours are written as `#rrggbb`, and a colour with opacity as `#rrggbb:0.6`.
-- **Parent.** Nótt names `nightAccent` and Dagr names `day`. Telegram uses the parent only for keys a file leaves out, and these files leave none out.
-- **Loading.** Telegram for macOS 13.3 cannot open a `.palette` file on its own. The way in is a new theme made from the file; the README has the steps.
-- **Wallpapers.** The theme sets a flat chat background. Pictures drawn for NOTT are in [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers).
+`scripts/keys.txt` lists every key the app reads. It comes from `importPalette` in [telegram-macos](https://github.com/TelegramMessenger/telegram-macos), release 13.3.0. The build fails if a key is missing, or if the theme sets a key the app does not read.
+
+Colours are written as `#rrggbb`, and a colour with opacity as `#rrggbb:0.6`. Nótt names `nightAccent` as its parent and Dagr names `day`. Telegram uses the parent only for keys a file leaves out, and these files leave none out.
+
+Telegram for macOS 13.3 cannot open a `.palette` file on its own. You make a new theme from the file; the README has the steps. The theme sets a flat chat background. Pictures drawn for NOTT are in [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers).
