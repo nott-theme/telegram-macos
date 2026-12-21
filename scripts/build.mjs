@@ -75,33 +75,34 @@ const serviceText = (ground) => (hslLightness(ground) > 0.7 ? '#000000' : '#FFFF
 
 export const VARIANTS = {
   nott: { title: 'NOTT Nótt', file: 'NOTT Nótt', dark: true, parent: 'nightAccent' },
+  rokkr: { title: 'NOTT Rökkr', file: 'NOTT Rökkr', dark: true, parent: 'nightAccent' },
   dagr: { title: 'NOTT Dagr', file: 'NOTT Dagr', dark: false, parent: 'day' },
 };
 
 const WHITE = '#FFFFFF';
 
-// `all` holds both variants: a few roles borrow a colour from the other variant.
+// `all` holds every variant: a few roles borrow a colour from another variant.
 export function design(all, id) {
   const c = all[id];
   const dark = VARIANTS[id].dark;
-  const nottSelection = all.nott.selection;
-  // Avatars hold white initials, so they use the deep accents of Dagr in both variants, flat.
+  // Avatars hold white initials, so they use the deep accents of Dagr in every variant, flat.
   const deep = all.dagr;
   // Rose has two values: Core fill sits under white text, Core marks things that carry no text.
   // Telegram's `accent` does both jobs: it is a text colour on Base and the fill under white on
-  // the send button and the primary buttons. Dagr's Core fill passes both. On Nótt no rose does,
-  // so Nótt keeps Core for the text (5.0:1) and accepts 3.7:1 for white on it (see ACCEPTED).
+  // the send button and the primary buttons. Dagr's Core fill passes both. On the dark variants no
+  // rose does, so they keep Core: 5.0:1 as text on Nótt, 4.2:1 on Rökkr, and 3.7:1 for white on it.
+  // The Rose accent would read better on Rökkr, but white on it is 2.3:1 (see ACCEPTED).
   const fill = c['core-fill'];
   const accent = dark ? c.core : fill;
   // Bubbles. The chat ground is Night; an incoming message is a Base block on it.
-  // Your own messages take the night violet of Selection: on Nótt its own Selection,
-  // on Dagr the light Selection. The same violet marks the active chat.
+  // Your own messages take the violet of Selection: the night violet on the dark variants,
+  // the light Selection on Dagr. The same violet marks the active chat.
   const ground = c.night;
   const incoming = c.base;
   const outgoing = c.selection;
   // Telegram writes the active chat in white (it derives the colour from the accent),
-  // so the fill must hold white. Nótt's Selection does; on Dagr the same Nótt violet is used.
-  const active = nottSelection;
+  // so the fill must hold white. The dark Selections do; on Dagr the Nótt violet is used.
+  const active = dark ? c.selection : all.nott.selection;
   // Selected text inside your own message sits on violet already, so it is Foreground at 16%.
   const outgoingSelect = over(c.fg, 0.16, outgoing);
   // Text on the outgoing bubble. On Dagr the outgoing tint costs a little contrast,
@@ -122,11 +123,13 @@ export function design(all, id) {
   const [inactive, inactiveFg] = reveal(dark ? c.raised : c.line);
   const avatar = (name) => [name, name];
   // A mark with no text on it (a played waveform, a file button) is Core where Core holds 3:1
-  // on the surface under it, and Core fill where it does not.
-  const mark = (surface) => (contrast(c.core, surface) >= 3 ? c.core : fill);
-  // Telegram writes the unread count in `background`, not in white. On Nótt that is Base, which
-  // holds 5.0:1 on Core but only 3.9:1 on Core fill, so Nótt's count stays Core.
-  const badge = contrast(c.base, fill) >= 4.5 ? fill : c.core;
+  // on the surface under it, then Core fill, then the Rose accent (Rökkr's violet takes neither).
+  const mark = (surface) => [c.core, fill, c.rose].find((m) => contrast(m, surface) >= 3) ?? c.rose;
+  // The glyph on a file button: white where it holds 3:1, else Base.
+  const glyph = (button) => (contrast(WHITE, button) >= 3 ? WHITE : c.base);
+  // Telegram writes the unread count in `background`, not in white, so the badge is the first rose
+  // that holds Base at 4.5:1: Core fill on Dagr, Core on Nótt, the Rose accent on Rökkr.
+  const badge = [fill, c.core, c.rose].find((b) => contrast(c.base, b) >= 4.5) ?? c.core;
 
   return {
     basicAccent: accent,
@@ -175,11 +178,11 @@ export function design(all, id) {
     textBubble_outgoing: c.fg,
     selectMessageBubble: c.selection,
     fileActivityBackground: mark(c.base),
-    fileActivityForeground: WHITE,
+    fileActivityForeground: glyph(mark(c.base)),
     fileActivityBackgroundBubble_incoming: mark(incoming),
     fileActivityBackgroundBubble_outgoing: mark(outgoing),
-    fileActivityForegroundBubble_incoming: WHITE,
-    fileActivityForegroundBubble_outgoing: WHITE,
+    fileActivityForegroundBubble_incoming: glyph(mark(incoming)),
+    fileActivityForegroundBubble_outgoing: glyph(mark(outgoing)),
     waveformBackground: c.comment,
     waveformForeground: mark(c.base),
     waveformBackgroundBubble_incoming: c.comment,
@@ -323,10 +326,12 @@ export function checks(k, dark) {
     ['Incoming: played waveform', k.waveformForegroundBubble_incoming, k.bubbleBackground_incoming],
     ['Incoming: unplayed waveform', k.waveformBackgroundBubble_incoming, k.bubbleBackground_incoming],
     ['Incoming: file button', k.fileActivityBackgroundBubble_incoming, k.bubbleBackground_incoming],
+    ['Incoming: file button glyph', k.fileActivityForegroundBubble_incoming, k.fileActivityBackgroundBubble_incoming],
     ['Outgoing: read checks', k.accentIconBubble_outgoing, out],
     ['Outgoing: played waveform', k.waveformForegroundBubble_outgoing, out],
     ['Outgoing: unplayed waveform', k.waveformBackgroundBubble_outgoing, out],
     ['Outgoing: file button', k.fileActivityBackgroundBubble_outgoing, out],
+    ['Outgoing: file button glyph', k.fileActivityForegroundBubble_outgoing, k.fileActivityBackgroundBubble_outgoing],
     ['Focus flash', k.focusAnimationColor, k.background],
   ].map((r) => [...r, 3]);
   // Pairs Telegram fixes itself, reported but not enforced.
@@ -340,6 +345,10 @@ export function checks(k, dark) {
 const ACCEPTED = {
   nott: {
     'White on the accent: send button, primary buttons': 'accepted on Nótt, passes 3:1 for icons and large text',
+  },
+  rokkr: {
+    'Accent as text on Base': 'accepted on Rökkr, passes 3:1 for large text',
+    'White on the accent: send button, primary buttons': 'accepted on Rökkr, passes 3:1 for icons and large text',
   },
 };
 
@@ -445,13 +454,18 @@ function contrastTable(rows) {
   const labels = [...new Set(rows.map((r) => r[1]))];
   const get = (id, label) => rows.find((r) => r[0] === id && r[1] === label);
   const cell = (r) => (r ? `${r[4].toFixed(1)}:1${r[6] && r[4] < r[5] ? ' (exception)' : ''}` : '—');
-  const lines = ['| Pair | Needs | Nótt | Dagr |', '| --- | --- | --- | --- |'];
+  const ids = Object.keys(VARIANTS);
+  const name = (id) => VARIANTS[id].title.replace('NOTT ', '');
+  const lines = [
+    `| Pair | Needs | ${ids.map(name).join(' | ')} |`,
+    `| --- | --- | ${ids.map(() => '---').join(' | ')} |`,
+  ];
   for (const label of labels) {
-    const n = get('nott', label);
-    const d = get('dagr', label);
-    const note = (n && n[6]) || (d && d[6]);
-    const need = note ? `${(n || d)[5]}:1; ${note}` : `${(n || d)[5]}:1`;
-    lines.push(`| ${label} | ${need} | ${cell(n)} | ${cell(d)} |`);
+    const got = ids.map((id) => get(id, label));
+    const first = got.find(Boolean);
+    const notes = [...new Set(got.filter((r) => r && r[6]).map((r) => r[6]))];
+    const need = notes.length ? `${first[5]}:1; ${notes.join('; ')}` : `${first[5]}:1`;
+    lines.push(`| ${label} | ${need} | ${got.map(cell).join(' | ')} |`);
   }
   return lines.join('\n') + '\n';
 }

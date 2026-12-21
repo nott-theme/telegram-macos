@@ -1,6 +1,6 @@
 # NOTT for Telegram macOS
 
-Nótt and Dagr, the dark and light variants of [NOTT theme](https://github.com/nott-theme/nott), for Telegram for macOS.
+Nótt, Rökkr and Dagr, the dark, graphite and light variants of [NOTT theme](https://github.com/nott-theme/nott), for Telegram for macOS.
 
 <!-- screenshot -->
 
@@ -8,7 +8,7 @@ Nótt and Dagr, the dark and light variants of [NOTT theme](https://github.com/n
 
 Telegram for macOS cannot open a theme file directly, so you make a theme from the file:
 
-1. Download [`NOTT Nótt.palette`](NOTT%20Nótt.palette) or [`NOTT Dagr.palette`](NOTT%20Dagr.palette).
+1. Download [`NOTT Nótt.palette`](NOTT%20Nótt.palette), [`NOTT Rökkr.palette`](NOTT%20Rökkr.palette) or [`NOTT Dagr.palette`](NOTT%20Dagr.palette).
 2. In Telegram, open **Settings → Appearance → New Theme**, enter a name and click **Create**.
 3. In **Edit Theme**, click **Create from File…** and choose the file.
 4. Click **Save**.
@@ -19,7 +19,7 @@ Or apply a theme in one click: [NOTT Nótt](https://t.me/addtheme/hSEwk6kyGzLHTp
 
 ### Chat background
 
-The theme sets colours only, not a picture. For the picture behind the chats, download **Shift** from [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers) or [nottlab.org/theme](https://nottlab.org/theme#wallpapers): `nott/shift-desktop.png` for Nótt, `dagr/shift-desktop.png` for Dagr. Then set it in **Settings → Appearance → Chat Wallpaper → Select From File**.
+The theme sets colours only, not a picture. For the picture behind the chats, download **Shift** from [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers) or [nottlab.org/theme](https://nottlab.org/theme#wallpapers): `nott/shift-desktop.png` for Nótt, `rokkr/shift-desktop.png` for Rökkr, `dagr/shift-desktop.png` for Dagr. Then set it in **Settings → Appearance → Chat Wallpaper → Select From File**.
 
 ## Manual install
 
